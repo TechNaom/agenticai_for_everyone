@@ -27,9 +27,11 @@ htmlcov/
 
 # Runtime logs
 logs/
+**/logs/
 
 # Downloaded public filing cache; regenerate locally instead of committing.
 data/raw/
+**/data/raw/
 
 # Infra state
 infra/.terraform/

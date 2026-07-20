@@ -23,10 +23,13 @@ from src.services.guardrails import GuardrailService
 
 
 LOG_DIR = Path(__file__).resolve().parents[2] / "logs"
-LOG_DIR.mkdir(exist_ok=True)
 logger = logging.getLogger("bank_peer_review.workflow")
 if not logger.handlers:
-    handler = logging.FileHandler(LOG_DIR / "workflow.log", encoding="utf-8")
+    try:
+        LOG_DIR.mkdir(parents=True, exist_ok=True)
+        handler = logging.FileHandler(LOG_DIR / "workflow.log", encoding="utf-8")
+    except OSError:
+        handler = logging.NullHandler()
     handler.setFormatter(logging.Formatter("%(message)s"))
     logger.addHandler(handler)
 logger.setLevel(logging.INFO)
