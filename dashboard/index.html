@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-store" />
+    <title>Bank Peer Review</title>
+    <link rel="stylesheet" href="/dashboard/styles.css?v=20260713-2" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Open-source agentic finance research</p>
+        <h1>Bank Peer Review</h1>
+      </div>
+      <nav>
+        <a href="/docs">API Docs</a>
+        <a href="/health">Health</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="panel controls">
+        <div>
+          <h2>Run Peer Review</h2>
+          <p>Compare public bank metrics through the LangGraph orchestrator.</p>
+        </div>
+
+        <form id="review-form">
+          <label>
+            Pathway
+            <select id="orchestration-mode">
+              <option value="code">Code path</option>
+              <option value="prompt">Prompt path</option>
+            </select>
+          </label>
+          <label>
+            Banks
+            <input id="banks" value="JPM,BAC,WFC" />
+          </label>
+          <label>
+            Metrics
+            <input id="metrics" value="net_income,total_assets,total_deposits" />
+          </label>
+          <label>
+            Fiscal year
+            <input id="fiscal-year" type="number" value="2026" />
+          </label>
+          <label>
+            Period
+            <input id="period" value="Q1" />
+          </label>
+          <label>
+            Period type
+            <select id="period-type">
+              <option value="quarterly">Quarterly</option>
+              <option value="half_yearly">Half yearly</option>
+              <option value="yearly">Yearly</option>
+            </select>
+          </label>
+          <button type="submit">Run Review</button>
+        </form>
+      </section>
+
+      <section class="panel">
+        <div class="section-heading">
+          <div>
+            <h2>LangGraph Agent Orchestration</h2>
+            <p>Start-to-end navigation through the head agent and specialist nodes.</p>
+          </div>
+          <span id="trace-status">Waiting for run</span>
+        </div>
+
+        <div class="flow" aria-label="LangGraph agent workflow">
+          <article class="agent-box" data-node="planner">
+            <span>01</span>
+            <h3>Planner Agent</h3>
+            <p>Creates the research plan and request guardrails.</p>
+          </article>
+          <div class="arrow">→</div>
+          <article class="agent-box" data-node="metric_analyst">
+            <span>02</span>
+            <h3>Metric Analyst</h3>
+            <p>Gets verified metrics from deterministic Python services.</p>
+          </article>
+          <div class="arrow">→</div>
+          <article class="agent-box" data-node="peer_comparison">
+            <span>03</span>
+            <h3>Peer Comparison</h3>
+            <p>Ranks banks and prepares findings.</p>
+          </article>
+          <div class="arrow">→</div>
+          <article class="agent-box" data-node="critic">
+            <span>04</span>
+            <h3>Critic Agent</h3>
+            <p>Checks warnings, missing data, and weak output.</p>
+          </article>
+          <div class="arrow">→</div>
+          <article class="agent-box" data-node="report_writer">
+            <span>05</span>
+            <h3>Report Writer</h3>
+            <p>Creates the final source-backed report.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="panel">
+          <h2>Findings</h2>
+          <ul id="findings" class="list"></ul>
+        </article>
+        <article class="panel">
+          <h2>Validation Warnings</h2>
+          <ul id="warnings" class="list"></ul>
+        </article>
+      </section>
+
+      <section class="panel">
+        <h2>Metric Results</h2>
+        <div id="metric-results" class="metrics"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Final Report</h2>
+        <pre id="report">Run a peer review to generate a report.</pre>
+      </section>
+
+      <section class="panel">
+        <h2>Prompt Trace</h2>
+        <div id="prompt-trace" class="prompt-trace"></div>
+      </section>
+
+      <section class="panel">
+        <h2>Step Logs</h2>
+        <div id="step-logs" class="step-logs"></div>
+      </section>
+    </main>
+
+    <script src="/dashboard/app.js"></script>
+  </body>
+</html>
