@@ -11,9 +11,10 @@ This repository contains open source agentic AI learning projects.
 1. Click **Code**, then **Download ZIP**, and extract it.
 2. Install [Python](https://www.python.org/downloads/) 3.11 or newer. On Windows, tick **Add Python to PATH**.
 3. **On Windows:** open the `bank_peer_review` folder and double click `RUN_BANK_PEER_REVIEW.bat`. It installs what it needs and opens the dashboard.
-4. **On Mac or Linux:** open a terminal in the `bank_peer_review` folder and run:
+4. **On Mac or Linux:** open a terminal in the extracted folder and run:
 
 ```bash
+cd bank_peer_review
 python3 -m venv .venv
 source .venv/bin/activate
 pip install pytest==8.3.3 fastapi==0.115.4 httpx==0.27.2 pydantic==2.8.2 pydantic-settings==2.4.0 langgraph==0.2.50 uvicorn==0.32.0
